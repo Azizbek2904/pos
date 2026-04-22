@@ -1,0 +1,161 @@
+services:
+  identity-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: identity-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_identity
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: ${SECRET_KEY:-secret}
+    depends_on: [ db, redis ]
+
+  billing-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: billing-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_billing
+      REDIS_URL: redis://redis:6379/0
+    depends_on: [ db, redis ]
+
+  catalog-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: catalog-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_catalog
+    depends_on: [ db ]
+
+  inventory-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: inventory-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_inventory
+    depends_on: [ db ]
+
+  sales-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: sales-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_sales
+      INVENTORY_SERVICE_URL: http://inventory-service:8000
+    depends_on: [ db, inventory-service ]
+
+  finance-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: finance-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_finance
+    depends_on: [ db ]
+
+  customer-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: customer-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_customer
+    depends_on: [ db ]
+
+  supplier-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: supplier-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_supplier
+    depends_on: [ db ]
+
+  reporting-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: reporting-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_reporting
+    depends_on: [ db ]
+
+  logistics-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: logistics-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_logistics
+    depends_on: [ db ]
+
+  tenant-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: tenant-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_tenants
+    depends_on: [ db ]
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: notification-service
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+    depends_on: [ db ]
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: ai-service
+    environment:
+      DATABASE_URL: postgresql://postgres:2904@db:5432/pos_ai
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+    depends_on: [ db ]
+
+  gateway:
+    image: nginx:alpine
+    ports: [ "8000:80" ]
+    volumes: 
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./dashboard:/usr/share/nginx/html:ro
+    depends_on: [ identity-service, billing-service, catalog-service, inventory-service, sales-service, ai-service, finance-service, customer-service, supplier-service, reporting-service, notification-service, tenant-service, logistics-service ]
+
+  db:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 2904
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+
+  redis:
+    image: redis:7-alpine
+
+volumes:
+  postgres_data:

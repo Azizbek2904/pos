@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FastPOS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <div class="auth-card">
+        <div class="auth-logo">⚡</div>
+        <h1>Xush Kelibsiz</h1>
+        <p>Tizimga kirish uchun ma'lumotlarni kiriting</p>
+        
+        <form id="login-form">
+            <div class="form-group">
+                <label>Foydalanuvchi nomi</label>
+                <input type="text" id="username" placeholder="admin" required>
+            </div>
+            <div class="form-group">
+                <label>Parol</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="auth-btn">KIRISH</button>
+        </form>
+
+        <div class="auth-footer">
+            Hisobingiz yo'qmi? <a href="register.html">Ro'yxatdan o'tish</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').onsubmit = function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            // Mock login logic
+            localStorage.setItem('user', JSON.stringify({
+                username: username,
+                role: username.includes('admin') ? 'ADMIN' : 'CASHIER',
+                branchId: 'branch-1'
+            }));
+            window.location.href = 'index.html';
+        };
+    </script>
+</body>
+</html>

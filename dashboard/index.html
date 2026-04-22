@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise POS Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🚀</span>
+                <h1>POS <span>Enterprise</span></h1>
+            </div>
+            <nav>
+                <a href="#" class="active" onclick="showView('dashboard')">📊 Dashboard</a>
+                <a href="#" onclick="showView('finance')">💰 Moliya (Finance)</a>
+                <a href="#" onclick="showView('stock')">📦 Ombor (Stock)</a>
+                <a href="#" onclick="showView('registers')">📟 Kassalar</a>
+                <a href="#" onclick="showView('employees')">👥 Xodimlar</a>
+                <a href="#">🚚 Taminotchilar</a>
+                <a href="#">⚙️ Sozlamalar</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">AQ</div>
+                <div class="user-info">
+                    <p class="name">Azizbek Qudratov</p>
+                    <p class="role">Kampaniya Admini</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="top-bar">
+                <div class="branch-selector">
+                    <label for="branch-select">Filial:</label>
+                    <select id="branch-select" onchange="updateBranchData()">
+                        <option value="all">Barcha Filiallar (Global)</option>
+                        <option value="branch-1">Do'kon 1 (Chilonzor)</option>
+                        <option value="branch-2">Do'kon 2 (Yunusobod)</option>
+                        <option value="branch-3">Do'kon 3 (Sergeli)</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Qidirish...">
+                </div>
+                <div class="notifications">
+                    <span class="bell">🔔</span>
+                    <span class="badge">3</span>
+                </div>
+            </header>
+
+            <div id="main-view">
+                <section class="stats-grid">
+                    <div class="stat-card revenue">
+                        <p class="label">Jami Tushum</p>
+                        <h2 class="value" id="stat-revenue">45,200,000 UZS</h2>
+                        <p class="trend up">+12.5% o'tgan oydan</p>
+                    </div>
+                    <div class="stat-card profit">
+                        <p class="label">Sof Foyda</p>
+                        <h2 class="value" id="stat-profit">12,850,000 UZS</h2>
+                        <p class="trend up">+8.2%</p>
+                    </div>
+                    <div class="stat-card debt">
+                        <p class="label">Qarzdorlik (Nasiya)</p>
+                        <h2 class="value" id="stat-debt">15,600,000 UZS</h2>
+                        <p class="trend warn">24 ta faol qarzdor</p>
+                    </div>
+                    <div class="stat-card alerts red-alert">
+                        <p class="label">Kam qolgan mahsulotlar</p>
+                        <h2 class="value" id="stat-alerts">14</h2>
+                        <p class="trend danger">Zudlik bilan to'ldirish kerak!</p>
+                    </div>
+                </section>
+
+                <section class="charts-row">
+                    <div class="chart-container glass">
+                        <h3>Savdo Dinamikasi</h3>
+                        <div class="placeholder-chart" id="sales-chart">
+                            <div class="bar" style="height: 40%"></div>
+                            <div class="bar" style="height: 60%"></div>
+                            <div class="bar" style="height: 80%"></div>
+                            <div class="bar" style="height: 50%"></div>
+                            <div class="bar" style="height: 90%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="recent-sales glass">
+                        <h3>Oxirgi Savdolar</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Mijoz</th>
+                                    <th>Summa</th>
+                                    <th>To'lov</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-sales-body">
+                                <tr>
+                                    <td>#R-2401</td>
+                                    <td>Ali Farhodov</td>
+                                    <td>150,000 UZS</td>
+                                    <td>Naqd</td>
+                                    <td><span class="status-done">Bajarildi</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#R-2402</td>
+                                    <td>Otabek Toshov</td>
+                                    <td>420,000 UZS</td>
+                                    <td>Karta</td>
+                                    <td><span class="status-done">Bajarildi</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

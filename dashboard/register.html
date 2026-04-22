@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FastPOS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <div class="auth-card">
+        <div class="auth-logo">🚀</div>
+        <h1>Ro'yxatdan o'tish</h1>
+        <p>Kompaniyangizni tizimga qo'shing</p>
+        
+        <form id="register-form">
+            <div class="form-group">
+                <label>Kompaniya nomi</label>
+                <input type="text" id="company-name" placeholder="My Enterprise" required>
+            </div>
+            <div class="form-group">
+                <label>Foydalanuvchi nomi</label>
+                <input type="text" id="username" placeholder="admin" required>
+            </div>
+            <div class="form-group">
+                <label>Parol</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="auth-btn">RO'YXATDAN O'TISH</button>
+        </form>
+
+        <div class="auth-footer">
+            Hisobingiz bormi? <a href="login.html">Kirish</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('register-form').onsubmit = function(e) {
+            e.preventDefault();
+            alert('Muvaffaqiyatli ro\'yxatdan o\'tdingiz! Endi login qiling.');
+            window.location.href = 'login.html';
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pos-common"
+version = "0.1.0"
+description = "Shared components for POS system microservices"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "sqlalchemy",
+    "pydantic",
+    "pydantic-settings",
+    "passlib"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["common*"]
